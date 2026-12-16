@@ -261,7 +261,7 @@ dialog[open]{animation:pop .3s var(--ease)}
 .reveal-stagger.visible>*:nth-child(5){transition-delay:.45s}
 .reveal-stagger.visible>*:nth-child(6){transition-delay:.55s}
 
-/* ===== ΝΕΑ SMOOTH REVEAL ΚΛΑΣΕΙΣ (προσθετικές, δεν αγγίζουν τις υπάρχουσες) ===== */
+/* ===== ΝΕΑ SMOOTH REVEAL ΚΛΑΣΕΙΣ ===== */
 .sr{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease);will-change:opacity,transform}
 .sr.in{opacity:1;transform:translateY(0)}
 .sr-left{opacity:0;transform:translateX(-26px);transition:opacity .85s var(--ease),transform .85s var(--ease);will-change:opacity,transform}
@@ -272,7 +272,6 @@ dialog[open]{animation:pop .3s var(--ease)}
 .sr-scale.in{opacity:1;transform:scale(1)}
 .sr-fade{opacity:0;transition:opacity 1s var(--ease);will-change:opacity}
 .sr-fade.in{opacity:1}
-/* stagger για τα νέα sr παιδιά */
 .sr-stagger>*{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .sr-stagger.in>*{opacity:1;transform:translateY(0)}
 .sr-stagger.in>*:nth-child(1){transition-delay:.04s}
@@ -310,10 +309,6 @@ dialog[open]{animation:pop .3s var(--ease)}
 .mobile-nav.open{right:0}
 .mobile-nav a{padding:16px 0;font-size:1.05rem;font-weight:500;color:var(--ink-soft);border-bottom:1px solid var(--line-2);transition:color .25s,padding-left .3s}
 .mobile-nav a:hover{color:var(--accent);padding-left:8px}
-.mobile-nav .tel-mobile{margin-top:8px;padding:14px;background:var(--accent);color:var(--bg);text-align:center;font-weight:600;border:none;font-size:.9rem;letter-spacing:.04em}
-.mobile-nav .tel-mobile:hover{background:var(--accent-soft);color:var(--bg);padding-left:14px}
-.mobile-nav .tel-mobile:first-of-type{margin-top:24px}
-.mobile-nav .tel-label{font:600 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-top:24px;padding-bottom:4px}
 .overlay{position:fixed;inset:0;background:rgba(26,42,58,.6);backdrop-filter:blur(4px);z-index:23;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .overlay.show{opacity:1;visibility:visible}
 
@@ -400,9 +395,6 @@ header .wrap{height:76px}
 <a href="#services">Υπηρεσίες</a>
 <a href="#reviews">Αξιολογήσεις</a>
 <a href="#location">Επικοινωνία</a>
-<div class="tel-label">Τηλέφωνα</div>
-<a href="tel:2310219927" class="tel-mobile">Θεσσαλονίκη · 231 021 9927</a>
-<a href="tel:2371061327" class="tel-mobile">Παλαιόχωρα · 2371 061327</a>
 </nav>
 
 <main>
