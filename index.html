@@ -96,7 +96,10 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hero-l::before{content:"";position:absolute;inset:-5% 0 -5% 0;
   background:linear-gradient(115deg,rgba(250,252,253,.92) 0%,rgba(238,243,248,.85) 50%,rgba(220,232,240,.7) 100%),
   url('hero.jpg') center/cover no-repeat;
-  z-index:0;will-change:transform}
+  z-index:0;will-change:transform;
+  transform-origin:center;
+  animation:heroZoom 20s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .hero-l>*{position:relative;z-index:1;opacity:0;transform:translateY(24px);animation:heroIn .9s var(--ease) forwards}
 .hero-l>small{animation-delay:.15s}
 .hero-l>h1{animation-delay:.3s}
@@ -268,7 +271,7 @@ dialog[open]{animation:pop .3s var(--ease)}
 .loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s var(--ease);overflow:hidden}
 .loader::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(142,180,206,.08),transparent 60%);pointer-events:none}
 .loader.done{opacity:0;visibility:hidden;pointer-events:none}
-.loader-inner{display:flex;flex-direction:column;align-items:center;gap:26px;position:relative;z-index:1}
+.loader-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;position:relative;z-index:1}
 .loader-mk{width:84px;height:84px;color:var(--accent);animation:loaderPulse 2.2s ease-in-out infinite}
 .loader-mk svg{width:100%;height:100%;display:block;overflow:visible}
 .loader-mk svg path:first-child{stroke-dasharray:140;stroke-dashoffset:140;animation:drawTooth 1.6s var(--ease) .15s forwards}
@@ -280,9 +283,6 @@ dialog[open]{animation:pop .3s var(--ease)}
 .loader-txt .ln1{font:500 .95rem var(--font-logo-name);letter-spacing:.3em;color:var(--ink);text-transform:uppercase;padding-left:.3em}
 .loader-txt .ln1 b{font-weight:400;color:var(--accent-soft)}
 .loader-txt .ln2{font:400 .6rem var(--font-logo-sub);letter-spacing:.34em;color:var(--ink-mute);text-transform:uppercase;padding-left:.34em}
-.loader-bar{width:140px;height:1px;background:var(--line-2);overflow:hidden;position:relative;opacity:0;animation:loaderTxt .6s var(--ease) 1s forwards}
-.loader-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:translateX(-100%);animation:loaderBar 1.6s var(--ease) infinite}
-@keyframes loaderBar{to{transform:translateX(100%)}}
 
 /* MOBILE MENU */
 .menu-toggle{display:none;flex-direction:column;justify-content:space-between;width:28px;height:20px;background:none;border:none;cursor:pointer;padding:0;z-index:25}
@@ -347,7 +347,6 @@ header .wrap{height:76px}
       <div class="ln1">Θεοδοσίδης <b>Χαράλαμπος</b></div>
       <div class="ln2">Χειρουργός Οδοντίατρος</div>
     </div>
-    <div class="loader-bar"></div>
   </div>
 </div>
 
@@ -431,7 +430,7 @@ header .wrap{height:76px}
 <div class="list reveal-stagger">
 <button class="row" data-k="implants"><h3>Χειρουργική Στόματος &amp; Εμφυτεύματα</h3><p>Τοποθέτηση οδοντικών εμφυτευμάτων τελευταίας γενιάς, εξαγωγές εγκλείστων φρονιμιτών και οστική ανάπλαση με απόλυτη ασφάλεια.</p><span>Αναλυτικές πληροφορίες</span></button>
 <button class="row" data-k="aesthetics"><h3>Αισθητική Οδοντιατρική &amp; Όψεις</h3><p>Όψεις πορσελάνης και ρητίνης για την αποκατάσταση της μορφής, του χρώματος και της συμμετρίας του χαμόγελου.</p><span>Αναλυτικές πληροφορίες</span></button>
-<button class="row" data-k="perio"><h3>Θεραπεία Περιοδοντίου &amp; Ούλων</h3><p>Αντιμετώπισή ουλίτιδας και περιοδοντίτιδας, αναγεννητικές τεχνικές και διατήρηση της υγείας των περιοδοντικών ιστών.</p><span>Αναλυτικές πληροφορίες</span></button>
+<button class="row" data-k="perio"><h3>Θεραπεία Περιοδοντίου &amp; Ούλων</h3><p>Αντιμετώπιση ουλίτιδας και περιοδοντίτιδας, αναγεννητικές τεχνικές και διατήρηση της υγείας των περιοδοντικών ιστών.</p><span>Αναλυτικές πληροφορίες</span></button>
 <button class="row" data-k="endo"><h3>Ενδοδοντική Θεραπεία</h3><p>Μικροσκοπικά ακριβής καθαρισμός και σφράγιση ριζικών σωλήνων για τη διάσωση φυσικών δοντιών από φλεγμονές.</p><span>Αναλυτικές πληροφορίες</span></button>
 <button class="row" data-k="whitening"><h3>Λεύκανση &amp; Ψηφιακός Σχεδιασμός</h3><p>Επαγγελματική λεύκανση στο ιατρείο ή στο σπίτι με ασφαλή υλικά, συνδυασμένη με Digital Smile Design.</p><span>Αναλυτικές πληροφορίες</span></button>
 <button class="row" data-k="prevention"><h3>Γενική &amp; Προληπτική Οδοντιατρική</h3><p>Καθαρισμός, αφαίρεση τρυγίας, εμφράξεις ρητίνης (σφραγίσματα υψηλής αισθητικής) και τακτικός στοματολογικός έλεγχος.</p><span>Αναλυτικές πληροφορίες</span></button>
