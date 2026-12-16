@@ -8,9 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A2A3A'/%3E%3Cpath d='M32 14c-6 0-9 3-12 3s-5-1-7 1c-2 3-1 9 1 14 2 6 4 9 5 14 1 4 2 6 4 6s3-3 3-8c0-4 1-6 3-6s3 2 3 6c0 5 1 8 3 8s3-2 4-6c1-5 3-8 5-14 2-5 3-11 1-14-2-2-4-1-7-1s-6-3-12-3z' fill='none' stroke='%238EB4CE' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Εδώ επανήλθαν οι αρχικές γραμματοσειρές για το logo και το loading screen -->
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,400&display=swap&subset=greek" rel="stylesheet">
-<!-- Εδώ είναι η Comfortaa για το υπόλοιπο site -->
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -24,13 +22,10 @@
   --ink-mute:#6E8496;
   --accent:#8EB4CE;
   --accent-soft:#B8D2E2;
-  /* Οι καθολικές γραμματοσειρές παραμένουν Comfortaa */
   --serif:"Comfortaa","Segoe UI",system-ui,sans-serif;
   --sans:"Comfortaa","Segoe UI",system-ui,sans-serif;
-  /* Νέα variables μόνο για το Logo και το Loader */
   --font-logo-name:"Source Serif 4",Georgia,serif;
   --font-logo-sub:"Manrope","Segoe UI",Arial,sans-serif;
-  
   --pad:clamp(20px,5vw,80px);
   --ease:cubic-bezier(.22,.61,.36,1);
 }
@@ -78,7 +73,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 @keyframes drawTooth{to{stroke-dashoffset:0}}
 .brand .divider{width:1px;height:38px;background:linear-gradient(180deg,transparent,var(--line),transparent);flex:none}
 .brand .txt{display:flex;flex-direction:column;gap:5px}
-/* LOGO: Επαναφορά αρχικών γραμματοσειρών */
 .brand .name{font:500 1.02rem var(--font-logo-name);letter-spacing:.28em;color:var(--ink);text-transform:uppercase;line-height:1}
 .brand .name b{font-weight:400;color:var(--accent-soft)}
 .brand .sub{font:400 .68rem var(--font-logo-sub);color:var(--ink-mute);letter-spacing:.32em;text-transform:uppercase;line-height:1}
@@ -255,7 +249,7 @@ dialog[open]{animation:pop .3s var(--ease)}
 .x:hover{background:var(--accent);color:var(--bg);border-color:var(--accent);transform:rotate(90deg)}
 .d .btn{align-self:flex-start;margin-top:10px}
 
-/* SCROLL REVEAL */
+/* SCROLL REVEAL (υπάρχον) */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:opacity,transform}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-stagger>*{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -267,7 +261,28 @@ dialog[open]{animation:pop .3s var(--ease)}
 .reveal-stagger.visible>*:nth-child(5){transition-delay:.45s}
 .reveal-stagger.visible>*:nth-child(6){transition-delay:.55s}
 
-/* LOADER — Επαναφορά αρχικών γραμματοσειρών */
+/* ===== ΝΕΑ SMOOTH REVEAL ΚΛΑΣΕΙΣ (προσθετικές, δεν αγγίζουν τις υπάρχουσες) ===== */
+.sr{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease);will-change:opacity,transform}
+.sr.in{opacity:1;transform:translateY(0)}
+.sr-left{opacity:0;transform:translateX(-26px);transition:opacity .85s var(--ease),transform .85s var(--ease);will-change:opacity,transform}
+.sr-left.in{opacity:1;transform:translateX(0)}
+.sr-right{opacity:0;transform:translateX(26px);transition:opacity .85s var(--ease),transform .85s var(--ease);will-change:opacity,transform}
+.sr-right.in{opacity:1;transform:translateX(0)}
+.sr-scale{opacity:0;transform:scale(.96);transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:opacity,transform}
+.sr-scale.in{opacity:1;transform:scale(1)}
+.sr-fade{opacity:0;transition:opacity 1s var(--ease);will-change:opacity}
+.sr-fade.in{opacity:1}
+/* stagger για τα νέα sr παιδιά */
+.sr-stagger>*{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sr-stagger.in>*{opacity:1;transform:translateY(0)}
+.sr-stagger.in>*:nth-child(1){transition-delay:.04s}
+.sr-stagger.in>*:nth-child(2){transition-delay:.12s}
+.sr-stagger.in>*:nth-child(3){transition-delay:.2s}
+.sr-stagger.in>*:nth-child(4){transition-delay:.28s}
+.sr-stagger.in>*:nth-child(5){transition-delay:.36s}
+.sr-stagger.in>*:nth-child(6){transition-delay:.44s}
+
+/* LOADER */
 .loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s var(--ease);overflow:hidden}
 .loader::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(142,180,206,.08),transparent 60%);pointer-events:none}
 .loader.done{opacity:0;visibility:hidden;pointer-events:none}
@@ -291,16 +306,17 @@ dialog[open]{animation:pop .3s var(--ease)}
 .menu-toggle.active span:nth-child(2){opacity:0}
 .menu-toggle.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
 
-.mobile-nav{position:fixed;top:0;right:-100%;width:min(300px,80vw);height:100vh;background:var(--bg-2);border-left:1px solid var(--line-2);z-index:24;transition:right .4s var(--ease);padding:100px 32px 32px;display:flex;flex-direction:column;gap:8px;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.mobile-nav{position:fixed;top:0;right:-100%;width:min(300px,80vw);height:100vh;background:var(--bg-2);border-left:1px solid var(--line-2);z-index:24;transition:right .4s var(--ease);padding:100px 32px 32px;display:flex;flex-direction:column;gap:8px;box-shadow:-10px 0 30px rgba(0,0,0,.3);overflow-y:auto}
 .mobile-nav.open{right:0}
 .mobile-nav a{padding:16px 0;font-size:1.05rem;font-weight:500;color:var(--ink-soft);border-bottom:1px solid var(--line-2);transition:color .25s,padding-left .3s}
 .mobile-nav a:hover{color:var(--accent);padding-left:8px}
-.mobile-nav .tel-mobile{margin-top:24px;padding:14px;background:var(--accent);color:var(--bg);text-align:center;font-weight:600;border:none;font-size:.9rem}
+.mobile-nav .tel-mobile{margin-top:8px;padding:14px;background:var(--accent);color:var(--bg);text-align:center;font-weight:600;border:none;font-size:.9rem;letter-spacing:.04em}
 .mobile-nav .tel-mobile:hover{background:var(--accent-soft);color:var(--bg);padding-left:14px}
+.mobile-nav .tel-mobile:first-of-type{margin-top:24px}
+.mobile-nav .tel-label{font:600 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-top:24px;padding-bottom:4px}
 .overlay{position:fixed;inset:0;background:rgba(26,42,58,.6);backdrop-filter:blur(4px);z-index:23;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .overlay.show{opacity:1;visibility:visible}
 
-.bar{display:none}
 @media(max-width:960px){
 nav{display:none}
 .menu-toggle{display:flex}
@@ -312,23 +328,19 @@ nav{display:none}
 .loc .branches{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-body{padding-bottom:72px}
 .top .wrap>span{display:none}
 .top .locs{gap:14px;font-size:.74rem;justify-content:center;width:100%}
 .tel{display:none}
 .pillars{grid-template-columns:1fr}
 header .wrap{height:76px}
-/* Mobile Logo */
 .brand .name{font-size:.9rem;letter-spacing:.2em}
 .brand .sub{font-size:.6rem;letter-spacing:.24em}
 .brand .divider{height:32px}
-.bar{display:flex;gap:6px;position:fixed;inset:auto 0 0;z-index:30;padding:10px;background:rgba(26,42,58,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line-2)}
-.bar a{padding:13px 8px;text-align:center;font-weight:600;font-size:.76rem;border:1px solid var(--line-2);color:var(--ink);letter-spacing:.04em;flex:1}
-.bar a:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.reveal,.reveal-stagger>*,.hero-l>*,.hero-r>*{opacity:1!important;transform:none!important}
+.reveal,.reveal-stagger>*,.hero-l>*,.hero-r>*,
+.sr,.sr-left,.sr-right,.sr-scale,.sr-fade,.sr-stagger>*{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
@@ -388,7 +400,9 @@ header .wrap{height:76px}
 <a href="#services">Υπηρεσίες</a>
 <a href="#reviews">Αξιολογήσεις</a>
 <a href="#location">Επικοινωνία</a>
-<a href="tel:2310219927" class="tel-mobile">231 021 9927</a>
+<div class="tel-label">Τηλέφωνα</div>
+<a href="tel:2310219927" class="tel-mobile">Θεσσαλονίκη · 231 021 9927</a>
+<a href="tel:2371061327" class="tel-mobile">Παλαιόχωρα · 2371 061327</a>
 </nav>
 
 <main>
@@ -482,12 +496,6 @@ header .wrap{height:76px}
 Παλαιόχωρα: 630 73 • <a href="tel:2371061327">2371 061327</a></div>
 </div></footer>
 
-<div class="bar">
-<a href="tel:2310219927">231 021 9927</a>
-<a href="tel:2371061327">2371 061327</a>
-<a href="#location">Χάρτης</a>
-</div>
-
 <dialog id="dlg" aria-labelledby="dt"><div class="d">
 <button class="x" aria-label="Κλείσιμο" onclick="dlg.close()">✕</button>
 <h3 id="dt"></h3><p id="d1"></p><p id="d2"></p>
@@ -524,7 +532,7 @@ function setMap(k,el){
   el.classList.add('on');
 }
 
-/* SCROLL REVEAL */
+/* SCROLL REVEAL (υπάρχον) */
 const io=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
@@ -534,6 +542,25 @@ const io=new IntersectionObserver((entries)=>{
   });
 },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
 document.querySelectorAll('.reveal,.reveal-stagger').forEach(el=>io.observe(el));
+
+/* ===== ΝΕΟΣ OBSERVER ΓΙΑ ΤΑ SMOOTH REVEAL (sr / sr-stagger) ===== */
+(function(){
+  const els=document.querySelectorAll('.sr,.sr-left,.sr-right,.sr-scale,.sr-fade,.sr-stagger');
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){
+    els.forEach(el=>el.classList.add('in'));
+    return;
+  }
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+  els.forEach(el=>obs.observe(el));
+})();
 
 /* HEADER SHADOW ON SCROLL */
 const hdr=document.getElementById('hdr');
